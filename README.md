@@ -22,6 +22,33 @@ cmake -S system -B cmake-build-debug -G Ninja \
 cmake --build cmake-build-debug --target HELLO.EXE SKETCH.EXE CURSES.EXE -j4
 ```
 
+## Ring 3 checks
+
+From the configured workspace with bundled programs enabled, build a separate
+test image and boot it with NX support.
+
+```sh
+sh test/ring3.sh cmake-build-debug
+qemu-system-x86_64 -cpu max -m 512 -nic none -serial stdio \
+  -drive file=cmake-build-debug/ring3.img,format=raw,if=ide,snapshot=on
+```
+
+Choose option 1. AUTOEXEC runs the EDOS probes and a PE32+ parent and child.
+The EDOS program checks CPL, rejects inaccessible syscall buffers and sleeps
+across a scheduler switch. Expected page fault codes below are hexadecimal.
+
+| Command | Expected result |
+| --- | --- |
+| `ring3` | Read at 0xffff800000000000 faults with 04 |
+| `ring3 l` | Supervisor identity mapping at 0x200000 faults with 05 |
+| `ring3 w` | Write to RX code faults with 07 |
+| `ring3 x` | Stack instruction fetch faults with 15 on NX hardware |
+| `ring3 s` | Normal exit with 0 |
+| `probe n` | Child faults with 04. Parent checks private data and returns 42 |
+
+Each fault exits the offending program with 142. Check that the directory
+listing follows and run `curses`, then press Q to exit.
+
 ## License
 
 Original EFI64-DOS contributions use [GPL-2.0-only](LICENSE).

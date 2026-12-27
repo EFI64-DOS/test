@@ -11,3 +11,10 @@ endforeach()
 target_link_libraries(HELLO.EXE PRIVATE EFI64DOS::runtime)
 target_link_libraries(SKETCH.EXE PRIVATE EFI64DOS::runtime)
 target_link_libraries(CURSES.EXE PRIVATE EFI64DOS::pdcurses)
+
+# Explicit target only. Keep fault probes off normal installation media.
+add_executable(RING3.EXE EXCLUDE_FROM_ALL src/ring3.c)
+target_link_libraries(RING3.EXE PRIVATE EFI64DOS::runtime)
+if(TARGET host-tcc)
+    add_dependencies(RING3.EXE host-tcc)
+endif()
