@@ -1,0 +1,13 @@
+cmake_minimum_required(VERSION 3.24)
+if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
+    project(efi64dos_examples LANGUAGES C)
+    find_package(efi64dos CONFIG REQUIRED)
+endif()
+
+foreach(app hello sketch curses)
+    string(TOUPPER "${app}" target)
+    add_executable(${target}.EXE src/${app}.c)
+endforeach()
+target_link_libraries(HELLO.EXE PRIVATE EFI64DOS::runtime)
+target_link_libraries(SKETCH.EXE PRIVATE EFI64DOS::runtime)
+target_link_libraries(CURSES.EXE PRIVATE EFI64DOS::pdcurses)
