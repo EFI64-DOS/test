@@ -49,6 +49,33 @@ across a scheduler switch. Expected page fault codes below are hexadecimal.
 Each fault exits the offending program with 142. Check that the directory
 listing follows and run `curses`, then press Q to exit.
 
+## Out-of-memory recovery
+
+From a configured workspace, build a separate test image and boot it with
+temporary writes. The normal installer excludes OOM.EXE.
+
+```sh
+sh test/oom.sh
+qemu-system-x86_64 -m 512 -drive file=cmake-build-debug/oom.img,format=raw,if=ide,snapshot=on
+```
+
+Choose option 1 and run these commands in the guest.
+
+```sh
+free
+oom
+echo $?
+oom /pressure.bin
+echo $?
+ps
+free
+```
+
+The first run makes up to 16 sleeping copies of a worker. The second opens
+an 8 MiB file up to 24 times. Both runs should print `Local ENOMEM OK` and
+`OOM victim reaped with SIGKILL`, then return zero. Check that no workers
+remain and free memory stabilizes across repeated runs.
+
 ## License
 
 Original EFI64-DOS contributions use [GPL-2.0-only](LICENSE).

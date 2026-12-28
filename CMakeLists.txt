@@ -18,3 +18,11 @@ target_link_libraries(RING3.EXE PRIVATE EFI64DOS::runtime)
 if(TARGET host-tcc)
     add_dependencies(RING3.EXE host-tcc)
 endif()
+
+# Deliberately exhaust shared memory only on a disposable test image.
+add_executable(OOM.EXE EXCLUDE_FROM_ALL src/oom.c)
+target_link_libraries(OOM.EXE PRIVATE EFI64DOS::runtime)
+target_compile_definitions(OOM.EXE PRIVATE EFI64DOS_HEAP_SIZE=12582912)
+if(TARGET host-tcc)
+    add_dependencies(OOM.EXE host-tcc)
+endif()
