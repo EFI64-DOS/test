@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-or-later
 // Exercise the EDOS LLP64 port with either the SDK or guest TinyCC.
 #include <stdio.h>
 #include <stdint.h>

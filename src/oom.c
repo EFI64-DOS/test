@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-or-later
 // Opt-in native pressure tests for a disposable VM with a 128 MiB kernel heap.
 #include <errno.h>
 #include <fcntl.h>

@@ -78,7 +78,7 @@ remain and free memory stabilizes across repeated runs.
 
 ## License
 
-Original EFI64-DOS contributions use [GPL-2.0-only](LICENSE).
+Original EFI64-DOS contributions use [GPL-2.0-only OR GPL-3.0-or-later](LICENSE).
 
 ## Native syscall regression
 
@@ -114,3 +114,19 @@ It checks a raw request and an HTTPS GET against example.com, rejects
 plaintext, exercises a short buffer, and expects expired.badssl.com to
 fail verification. Repeat on each provider and look for HTTPS PASS.
 The test depends on live DNS, NTP and the public test endpoints.
+
+### EDOS dynamic linking
+
+Build target `DYNAMIC.EXE` in an SDK build of this repository. Copy
+`libedosmath.so` and `libedosplugin.so` into `/usr/lib64` on a disposable
+guest and place `DYNAMIC.EXE` in `/bin`. Run `dynamic` and check for
+`EDOS DYNAMIC PASS`. This exercises startup and runtime imports, data
+and function symbols, missing libraries, shared handles, fork, unload
+and a clean reload. To test guest TinyCC, copy the three C sources and run
+
+```sh
+tcc -shared edosmath.c -o /usr/lib64/libedosmath.so
+tcc -shared edosplugin.c -ledosmath -o /usr/lib64/libedosplugin.so
+tcc dynamic.c -ledosmath -o /tmp/test.exe
+/tmp/test.exe
+```

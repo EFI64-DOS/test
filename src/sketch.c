@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-or-later
 // A keyboard sketchpad for native EFI64-DOS. Only S writes to the disk.
 #include <errno.h>
 #include <stdio.h>
