@@ -118,15 +118,15 @@ The test depends on live DNS, NTP and the public test endpoints.
 ### EDOS dynamic linking
 
 Build target `DYNAMIC.EXE` in an SDK build of this repository. Copy
-`libedosmath.so` and `libedosplugin.so` into `/usr/lib64` on a disposable
+`libedosmath.dynll` and `libedosplugin.dynll` into `/usr/lib64` on a disposable
 guest and place `DYNAMIC.EXE` in `/bin`. Run `dynamic` and check for
 `EDOS DYNAMIC PASS`. This exercises startup and runtime imports, data
 and function symbols, missing libraries, shared handles, fork, unload
 and a clean reload. To test guest TinyCC, copy the three C sources and run
 
 ```sh
-tcc -shared edosmath.c -o /usr/lib64/libedosmath.so
-tcc -shared edosplugin.c -ledosmath -o /usr/lib64/libedosplugin.so
+tcc -shared edosmath.c -o /usr/lib64/libedosmath.dynll
+tcc -shared edosplugin.c -ledosmath -o /usr/lib64/libedosplugin.dynll
 tcc dynamic.c -ledosmath -o /tmp/test.exe
 /tmp/test.exe
 ```

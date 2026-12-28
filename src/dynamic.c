@@ -9,10 +9,10 @@ extern int add(int,int);
 int main(void) {
     CHECK(add(40,2)==42);
     CHECK(dlsym(RTLD_DEFAULT,"add")== (void *)add);
-    CHECK(!dlopen("absent.so",RTLD_NOW) && dlerror() && !dlerror());
-    void *a=dlopen("libedosplugin.so",RTLD_NOW|RTLD_GLOBAL);
+    CHECK(!dlopen("absent.dynll",RTLD_NOW) && dlerror() && !dlerror());
+    void *a=dlopen("libedosplugin.dynll",RTLD_NOW|RTLD_GLOBAL);
     CHECK(a);
-    void *b=dlopen("/lib64/libedosplugin.so",RTLD_LAZY);
+    void *b=dlopen("/lib64/libedosplugin.dynll",RTLD_LAZY);
     CHECK(a==b);
     CHECK(!dlsym(a,"missing") && dlerror());
     int (*next)(int)=dlsym(a,"next_value");
@@ -23,9 +23,9 @@ int main(void) {
     if (!pid) _exit(next(40)!=44 || dlclose(a));
     CHECK(waitpid(pid,&status,0)==pid && !status);
     CHECK(next(40)==44 && !dlclose(a));
-    CHECK(!dlopen("libedosplugin.so",RTLD_NOLOAD|RTLD_NOW) && dlerror());
+    CHECK(!dlopen("libedosplugin.dynll",RTLD_NOLOAD|RTLD_NOW) && dlerror());
     CHECK(!dlsym(a,"next_value") && dlerror());
-    a=dlopen("libedosplugin.so",RTLD_NOW);
+    a=dlopen("libedosplugin.dynll",RTLD_NOW);
     CHECK(a);
     next=dlsym(a,"next_value");
     CHECK(next && next(40)==42 && !dlclose(a));
