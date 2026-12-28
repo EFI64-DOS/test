@@ -105,3 +105,12 @@ tcc musl.c -o /tmp/m.exe
 Both builds should print MUSL PASS. The probe covers LLP64 formatting
 and scanning, a UTF-16 surrogate pair, math, large reallocations and
 a temporary stream with write, seek, read, close and unlink.
+
+## Live TLS smoke test
+
+Build the explicit HTTPS.EXE target with the current SDK. Run it from /bin
+on a writable installation with QEMU -cpu max -nic user,model=e1000.
+It checks a raw request and an HTTPS GET against example.com, rejects
+plaintext, exercises a short buffer, and expects expired.badssl.com to
+fail verification. Repeat on each provider and look for HTTPS PASS.
+The test depends on live DNS, NTP and the public test endpoints.
