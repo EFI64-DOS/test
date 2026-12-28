@@ -35,7 +35,7 @@ static void pressure(const char *file) {
 }
 
 int main(int argc,char **argv) {
-    // Local Newlib exhaustion must not invoke the kernel OOM killer.
+    // Local musl exhaustion must not invoke the kernel OOM killer.
     if (malloc(20u<<20) || errno!=ENOMEM) return 5;
     puts("Local ENOMEM OK");
     fflush(stdout);

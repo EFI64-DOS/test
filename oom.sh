@@ -7,4 +7,5 @@ python3 -c 'import sys; open(sys.argv[1],"wb").truncate(8 << 20)' "$out/pressure
 python3 qemu/make_boot_disk.py "$out/legacy/fatboot.bin" "$out/BOOTX64.EFI" \
     "$out/KERNEL.EXE" boot/blcfg.plist "$out/oom.img" --efsctl "$out/legacy/efsctl" \
     --shell "$out/sh.exe" --setup "$out/SETUP.EXE" --hello "$out/HELLO.EXE" \
+    --init-tree runit --app "$out/RUNIT.EXE" --app "$out/RUNSVDIR.EXE" --app "$out/LOGIN.EXE" \
     --app "$out/OOM.EXE" --app "$out/pressure.bin"

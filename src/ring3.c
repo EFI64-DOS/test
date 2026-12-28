@@ -18,9 +18,9 @@ int main(int argc, char **argv) {
     // straddles the stack guard. The kernel must validate the entire range.
     if (stat((const char *)0x200000, &st) != -1 || errno != EFAULT)
         return 5;
-    if (stat("RING3.EXE", (struct stat *)0x407fffffeff8ull) != -1 || errno != EFAULT)
+    if (stat("/bin/RING3.EXE", (struct stat *)0x407fffffeff8ull) != -1 || errno != EFAULT)
         return 6;
-    if (stat("RING3.EXE", (struct stat *)(uintptr_t)main) != -1 || errno != EFAULT)
+    if (stat("/bin/RING3.EXE", (struct stat *)(uintptr_t)main) != -1 || errno != EFAULT)
         return 7;
     // Sleep across a cooperative context switch before the fault.
     struct timespec delay = {0, 10000000};

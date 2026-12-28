@@ -4,7 +4,7 @@ Builds the native [hello](src/hello.c), [framebuffer](src/sketch.c) and [curses]
 
 ## Build with the EFI64-DOS SDK
 
-With the [EFI64-DOS SDK](https://github.com/EFI64-DOS/system#install-the-userland-sdk) and matching target Newlib installed on Apple Silicon macOS, you can build this repository independently. Run these commands from `test/`.
+With the [EFI64-DOS SDK](https://github.com/EFI64-DOS/system#install-the-userland-sdk) installed on Apple Silicon macOS, you can build this repository independently. Run these commands from `test/`.
 
 ```sh
 cmake -S . -B build -G Ninja \
@@ -33,7 +33,7 @@ qemu-system-x86_64 -cpu max -m 512 -nic none -serial stdio \
   -drive file=cmake-build-debug/ring3.img,format=raw,if=ide,snapshot=on
 ```
 
-Choose option 1. AUTOEXEC runs the EDOS probes and a PE32+ parent and child.
+Choose option 1. Stage 1 of runit runs the EDOS probes and a PE32+ parent and child.
 The EDOS program checks CPL, rejects inaccessible syscall buffers and sleeps
 across a scheduler switch. Expected page fault codes below are hexadecimal.
 
@@ -79,3 +79,29 @@ remain and free memory stabilizes across repeated runs.
 ## License
 
 Original EFI64-DOS contributions use [GPL-2.0-only](LICENSE).
+
+## Native syscall regression
+
+Build with `cmake --build cmake-build-debug --target NATIVE.EXE -j4`.
+Place the result at `/bin/NATIVE.EXE` on a disposable writable test volume
+with the matching kernel. Run `native` in the shell. The test creates and
+removes `/tmp/abi`. It deliberately faults one child on a protected write.
+Expect one Ring 3 exception 14 with error 7 on serial, followed by
+`NATIVE PASS` and the shell prompt on screen. The test is excluded from
+the normal installer.
+
+## musl ABI regression
+
+Build the optional MUSL.EXE target, then include the executable and
+src/musl.c on a disposable boot image with TCC.EXE. Run the following
+commands at the shell prompt.
+
+```sh
+musl
+tcc musl.c -o /tmp/m.exe
+/tmp/m.exe
+```
+
+Both builds should print MUSL PASS. The probe covers LLP64 formatting
+and scanning, a UTF-16 surrogate pair, math, large reallocations and
+a temporary stream with write, seek, read, close and unlink.

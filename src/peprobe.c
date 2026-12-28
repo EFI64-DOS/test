@@ -10,7 +10,7 @@ int start(int argc, char **argv, OsApi *api) {
         return 5;
     api->Print(message);
     if (argc > 1 && argv[1][0] == 'n') {
-        char *child[] = {"PROBE.EXE", "fault", 0};
+        char *child[] = {"/bin/PROBE.EXE", "fault", 0};
         int status = api->Spawn(child[0], child);
         if (depth != 1 || status != 142)
             return 6;
