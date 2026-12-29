@@ -15,7 +15,7 @@ int main(void) {
     box(stdscr, 0, 0);
 
     attron(COLOR_PAIR(1) | A_BOLD);
-    mvprintw(2, 4, "PDCursesMod running on EFI64-DOS!");
+    mvprintw(2, 4, "ncurses running on EFI64-DOS!");
     attroff(COLOR_PAIR(1) | A_BOLD);
 
     attron(COLOR_PAIR(2));
