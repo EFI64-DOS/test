@@ -22,6 +22,30 @@ cmake -S system -B cmake-build-debug -G Ninja \
 cmake --build cmake-build-debug --target HELLO.EXE SKETCH.EXE CURSES.EXE -j4
 ```
 
+## EMU2 console and exit status
+
+Build both versions of the DOS probe from this directory.
+
+```sh
+nasm -f bin src/dosout.asm -o dosout.com
+nasm -f bin -DMZ src/dosout.asm -o dosout.exe
+```
+
+Copy the files to a scratch guest directory and run the following in the
+root Bash shell from that directory.
+
+```sh
+dos dosout.com
+echo $?
+dos dosout.exe
+echo $?
+```
+
+The COM prints `COM output OK` and exits with 0 via INT 21h/AH=00h even
+though AL is nonzero. The MZ loader must relocate the data segment for
+`MZ relocation OK` to appear. This probe exits with 37 via AH=4Ch.
+Both results must remain readable at the prompt.
+
 ## Ring 3 checks
 
 From the configured workspace with bundled programs enabled, build a separate
