@@ -1,5 +1,3 @@
-; nasm -f bin test/src/unlink.asm -o unlink.com
-; Run on a scratch disk. Both file deletion requests must fail.
 bits 16
 org 100h
     mov dx, dirname
