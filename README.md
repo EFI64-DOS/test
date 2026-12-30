@@ -154,3 +154,14 @@ tcc -shared edosplugin.c -ledosmath -o /usr/lib64/libedosplugin.dynll
 tcc dynamic.c -ledosmath -o /tmp/test.exe
 /tmp/test.exe
 ```
+
+## Heap, threads and TLS
+
+Build `THREADS.EXE` and `NATIVE.EXE` explicitly and put both under
+`/bin` on a disposable EFS image. Use 1 GiB RAM and `-cpu max -smp 4`
+for the parallel test. Run `threads` followed by `native`. The tests
+check allocation through 68 MiB, stack bounds, thread-local state, locks,
+cancellation, fork callbacks and the native ABI. A worker APIC mask of
+3 means both CPU 0 and CPU 1 executed workers. In this configuration
+the fault probe also expects SIGSEGV in a child touching supervisor
+memory. A single-CPU run should show mask 1 and skip that fault probe.
