@@ -1,0 +1,15 @@
+menuconfig EXAMPLES
+    bool "HELLO, Sketch and Curses examples"
+    default y if DESKTOP
+
+if EXAMPLES
+config APP_HELLO
+    bool "hello"
+    default y
+config APP_CURSES
+    bool "curses"
+    default y
+config APP_SKETCH
+    bool "sketch"
+    default y
+endif
